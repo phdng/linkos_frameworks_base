@@ -2765,15 +2765,9 @@ public final class SystemServer implements Dumpable {
             mSystemServiceManager.startService(CustomDeviceConfigService.class);
             t.traceEnd();
 
-            // LineageHardware
-            t.traceBegin("StartLineageHardwareService");
-            mSystemServiceManager.startService(LineageHardwareService.class);
-            t.traceEnd();
+            // LineageHardware disabled (LinkOS cleanup)
 
-            // LiveDisplay
-            t.traceBegin("StartLiveDisplayService");
-            mSystemServiceManager.startService(LiveDisplayService.class);
-            t.traceEnd();
+            // LiveDisplay disabled (LinkOS cleanup)
 
             if (!com.android.server.flags.Flags.optionalBackgroundInstallControl()
                     || SystemProperties.getBoolean(
@@ -2783,9 +2777,7 @@ public final class SystemServer implements Dumpable {
                 t.traceEnd();
             }
 
-            t.traceBegin("StartHealthService");
-            mSystemServiceManager.startService(HealthInterfaceService.class);
-            t.traceEnd();
+            // Lineage HealthInterfaceService disabled (LinkOS cleanup)
         }
 
         t.traceBegin("StartMediaProjectionManager");
